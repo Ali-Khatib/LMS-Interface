@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Input, Button, Select, Space, Card, Alert } from 'antd';
-import type { Course } from '../types/course';
+import { Input, Button, Space, Card, Alert } from 'antd';
+import type { CreateCourse } from '../types/course';
 
 type CourseFormProps = {
-    onAddCourse: (course: Course) => void;
+    onAddCourse: (course: CreateCourse) => void;
 };
 
 
@@ -11,34 +11,40 @@ function CourseForm({ onAddCourse }: CourseFormProps) {
 
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
-    const [trainerId, setTrainerId] = useState('');
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
 
 
 
-function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (title.trim() === '' || description.trim() === '' || trainerId === '') {
+    if (title.trim() === '' || description.trim() === '') {
         setError('Please fill in all required fields.');
         return;
     }
 
     setError('');
+    setLoading(true);
 
-    const newCourse: Course = {
-        id: Date.now(),
+    const newCourse: CreateCourse = {
         title: title.trim(),
-        description: description.trim(),
-        trainer_id: Number(trainerId)
+        description: description.trim()
     };
 
-    onAddCourse(newCourse);
+    try {
+        await onAddCourse(newCourse);
 
-    setTitle('');
-    setDescription('');
-    setTrainerId('');
+        setTitle('');
+        setDescription('');
+
+    } catch (error) {
+        setError(error instanceof Error ? error.message : 'Failed to create course');
+    } finally {
+        setLoading(false);
+    }
 }
+
 
 return (
     <Card title="Add Course" style={{ marginBottom: 24 }}>
@@ -69,21 +75,9 @@ return (
                     style={{ width: 300 }}
                 />
 
-                <Select
-                    value={trainerId}
-                    onChange={setTrainerId}
-                    style={{ width: 150 }}
-                    options={[
-                        { value: '', label: 'Select Trainer' },
-                        { value: '1', label: 'Trainer 1' },
-                        { value: '2', label: 'Trainer 2' }
-                    ]}
-                />
-
-                <Button type="primary" htmlType="submit">
+                <Button type="primary" htmlType="submit" loading={loading}>
                     Add Course
                 </Button>
-
             </Space>
         </form>
 
