@@ -12,8 +12,8 @@ function CourseList({ courses }: CourseListProps) {
         <div className='course-grid'>
             {courses.map((course)=>(
                 <CourseCard
-
                     key={course.id}
+                    id={course.id}
                     title={course.title}
                     description={course.description}
                 />

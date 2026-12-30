@@ -1,18 +1,26 @@
-
-type CourseCardProps={
-    title:string;
-    description:string;
-}
+import { Link } from 'react-router-dom';
 
 
+type CourseCardProps = {
+    id: number;
+    title: string;
+    description: string;
+};
 
-function CourseCard({title,description}: CourseCardProps ){
-    return(
-        <div className="course-card">
-            <h2>{title}</h2>
-            <p>{description}</p>        
-        </div>
+
+
+function CourseCard({ id, title, description }: CourseCardProps) {
+    return (
+        <Link
+            to={`/courses/${id}`}
+            style={{ textDecoration: 'none', color: 'inherit' }}
+        >
+            <div className="course-card">
+                <h2>{title}</h2>
+                <p>{description}</p>
+            </div>
+        </Link>
     );
 }
 
-export default CourseCard
+export default CourseCard;

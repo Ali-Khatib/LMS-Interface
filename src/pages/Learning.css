@@ -1,0 +1,71 @@
+.learning-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    color: #172033;
+    overflow-wrap: anywhere;
+}
+
+.learning-page a {
+    text-decoration: none;
+    color: #1677ff;
+}
+
+.content-box {
+    background-color: white;
+    border: 1px solid #dce1e8;
+    border-radius: 10px;
+    padding: 28px;
+    margin: 24px 0;
+}
+
+.content-box h1 {
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.content-box p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #475569;
+    white-space: pre-wrap;
+}
+
+.learning-page h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.lesson-box {
+    display: block;
+    background-color: white;
+    border: 1px solid #dce1e8;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+}
+
+.lesson-box h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #172033;
+    margin: 0;
+}
+
+.lesson-box:hover {
+    border-color: #1677ff;
+}
+
+@media (max-width: 600px) {
+    .content-box {
+        padding: 18px;
+    }
+
+    .content-box h1 {
+        font-size: 22px;
+    }
+
+    .lesson-box {
+        padding: 16px;
+    }
+}

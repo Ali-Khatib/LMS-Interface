@@ -1,7 +1,7 @@
 import { Button, Card, Form, Input, Alert, Select } from 'antd';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-
+import { API_URL } from '../config';
 
 type RegisterValues = {
     name: string;
@@ -23,7 +23,7 @@ function Register() {
         setLoading(true);
         setError('');
 
-        const response = await fetch('http://127.0.0.1:8000/api/register', {
+        const response = await fetch(`${API_URL}/register`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
